@@ -13,7 +13,8 @@ set-option -g @continuum-restore 'on'
 set-option -g @continuum-save-interval '8'
 set-option -g @resurrect-capture-pane-contents 'on'
 
-set -g @plugin 'tinted-theming/base16-tmux'
+run-shell 'tmux set-option -g @tinted-color "$($HOME/apps/tinty current)"'
+set -g @plugin 'tinted-theming/tinted-tmux'
 
 # Install: Hit prefix + I to fetch the plugin and source it.
 run '~/.tmux/plugins/tpm/tpm'
