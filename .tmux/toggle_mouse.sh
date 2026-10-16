@@ -1,5 +1,6 @@
 #!/bin/bash
 
+type xclip >/dev/null || printf "tmux config requires xclip:\n\tsudo apt install xclip"
 _toggle_mouse() {
   old=$(tmux show -gv mouse)
   status=""
