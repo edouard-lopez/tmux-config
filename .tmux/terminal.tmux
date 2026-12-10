@@ -1,5 +1,6 @@
 # Set the default terminal mode to 256color mode
 set-option -g default-terminal "tmux-256color" # override tmux-sensible value
+set -as terminal-features ",xterm-256color:RGB"
 
 ## enable undercurl
 # https://github.com/AstroNvim/AstroNvim/issues/1336#issuecomment-1317609457
@@ -18,8 +19,6 @@ set-window-option -g xterm-keys on
 # page Up/Down directly and enable copy mode
 bind-key -T root PPage if-shell -F "#{alternate_on}" "send-keys PPage" "copy-mode -e; send-keys PPage"
 bind-key -T root NPage if-shell -F "#{alternate_on}" "send-keys NPage" "copy-mode -e; send-keys NPage"
-
-set-option -g set-titles on    # set terminal title
 
 # Activity Monitoring:  get notified when something happens inside other windows
 set-option -g visual-activity off           # Display a message instead of sending a bell

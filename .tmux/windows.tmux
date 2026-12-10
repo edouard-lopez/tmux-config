@@ -3,8 +3,11 @@
 set-window-option -g automatic-rename on    # Rename window to reflect current program
 set-option -g renumber-windows on                  # Renumber windows when a window is closed
 
-# Allow the title bar to adapt to whatever host you connect to: https://wiki.archlinux.org/index.php/Tmux#Terminal_emulator_window_titles
+# Allow the title bar to adapt to whatever host you connect to: https://wiki.archlinux.org/title/Tmux#Terminal_emulator_window_titles
 set-option -g set-titles on
+# set -g set-titles-string '[#{b:pane_current_path}/ ❯ #{pane_current_command}]' 
+set -g  window-status-current-format '#[bold]#{b:pane_current_path}/ ❯ #{pane_current_command}#[nobold]'
+set -g  window-status-format '| #{b:pane_current_path}/'
 
 # set first window to index 1 (not 0) to map more to the keyboard layout...
 set-option -g base-index 1

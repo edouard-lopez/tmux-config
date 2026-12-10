@@ -3,9 +3,12 @@
 # set first pane to index 1 (not 0) to map more to the keyboard layout...
 set-option -g pane-base-index 1
 
+set -g pane-border-status bottom
+# optional: what the border shows (this is close to the 3.8 default)
+set -g pane-border-format '#{pane_current_command}: #{pane_current_path}'
+
 # confirm before killing a window or the server
 bind-key q kill-pane
-
 
 # Automatic layouting: https://wiki.archlinux.org/index.php/Tmux#Automatic_layouting
 bind -n M-c kill-pane \; select-layout
